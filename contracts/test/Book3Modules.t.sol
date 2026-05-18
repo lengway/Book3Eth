@@ -7,6 +7,7 @@ import {BookCampaign} from "../src/BookCampaign.sol";
 import {BookFactory} from "../src/BookFactory.sol";
 import {BookIPToken} from "../src/BookIPToken.sol";
 import {BookMarketAMM} from "../src/BookMarketAMM.sol";
+import {BookMarketFactory} from "../src/BookMarketFactory.sol";
 import {BookProtocolVault} from "../src/BookProtocolVault.sol";
 import {PriceOracleAdapter} from "../src/PriceOracleAdapter.sol";
 import {MockPaymentToken} from "./mocks/MockPaymentToken.sol";
@@ -172,6 +173,22 @@ contract Book3ModulesTest is Test {
         vm.expectRevert(BookMarketAMM.BookMarketAMM__SlippageExceeded.selector);
         amm.removeLiquidity(liquidity / 2, 500 ether, 5_000 ether);
         vm.stopPrank();
+    }
+
+    function testMarketFactoryCreatesOnePoolPerBookToken() public {
+        (,, BookIPToken token) = _createFundPublishAndUnlockTrading();
+        BookMarketFactory marketFactory = new BookMarketFactory(payment);
+
+        address pool = marketFactory.createPool(address(token), "ARCHIVE LP", "aLP");
+
+        assertEq(marketFactory.poolFor(address(token)), pool);
+        assertEq(marketFactory.allPoolsLength(), 1);
+        assertEq(marketFactory.allPools(0), pool);
+        assertEq(address(BookMarketAMM(pool).bookToken()), address(token));
+        assertEq(address(BookMarketAMM(pool).paymentToken()), address(payment));
+
+        vm.expectRevert(BookMarketFactory.BookMarketFactory__PoolExists.selector);
+        marketFactory.createPool(address(token), "ARCHIVE LP", "aLP");
     }
 
     function _createFundPublishAndUnlockTrading()

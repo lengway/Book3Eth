@@ -1,13 +1,19 @@
 import { QueryClient } from '@tanstack/react-query'
 import { createConfig, http } from 'wagmi'
 import { baseSepolia, hardhat, optimismSepolia, sepolia } from 'wagmi/chains'
-import { injected, metaMask } from 'wagmi/connectors'
+import { injected } from 'wagmi/connectors'
 
 export const queryClient = new QueryClient()
 
 export const wagmiConfig = createConfig({
   chains: [sepolia, baseSepolia, optimismSepolia, hardhat],
-  connectors: [injected(), metaMask()],
+  connectors: [
+    injected({
+      target: 'metaMask',
+      shimDisconnect: true,
+      unstable_shimAsyncInject: 1_000,
+    }),
+  ],
   transports: {
     [sepolia.id]: http(),
     [baseSepolia.id]: http(),

@@ -1,7 +1,10 @@
 contracts/cache/
 contracts/out/
+contracts/broadcast/
 .tools/
 frontend/node_modules/
+subgraph/node_modules/
+subgraph/generated/
 subgraph/build/
 .env
 .env.*

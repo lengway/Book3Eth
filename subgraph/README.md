@@ -1,13 +1,12 @@
 # Book3 Subgraph
 
-Minimal The Graph scaffold for Book3.
+The Graph package for deployed Book3 Sepolia contracts.
 
 Before codegen/build:
 
 1. Deploy contracts.
-2. Replace the placeholder factory address in `subgraph.yaml`.
-3. Set the correct network and `startBlock`.
-4. Ensure Foundry artifacts exist in `contracts/out`.
+2. Set the correct network and `startBlock`.
+3. Ensure Foundry artifacts exist in `contracts/out`.
 
 Commands:
 
@@ -25,11 +24,11 @@ Current handler coverage:
 - `BookCampaign.Contributed -> CampaignContribution`
 - `BookCampaign.AccessPurchased -> AccessPurchase`
 - `RevenueVault.RevenueClaimed -> RevenueClaim`
+- `BookMarketFactory.PoolCreated -> MarketPool`
+- `BookMarketFactory.PoolCreated -> BookMarketAMM template`
 - `BookMarketAMM.Swapped -> MarketSwap`
 
-Before final deployment:
+Sepolia deployment status:
 
-- Replace the placeholder `RevenueVault` address.
-- Replace the placeholder `BookMarketAMM` address or split market pools into templates when a market factory is added.
-- Replace the placeholder factory address.
-- Set the deployed network and `startBlock`.
+- `BookFactory`, `RevenueVault`, and `BookMarketFactory` are configured for Ethereum Sepolia.
+- `startBlock` is set to `10873490`.

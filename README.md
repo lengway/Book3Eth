@@ -21,30 +21,20 @@ See the full project vision:
 
 ```text
 contracts/   Foundry smart contracts
-frontend/    React dApp shell
-subgraph/    The Graph indexing scaffold
+frontend/    React dApp
+subgraph/    The Graph indexing package
 docs/        Architecture, audit, gas, coverage drafts
 ```
 
-Planned:
+Sepolia deployment:
 
 ```text
-deployment/  Verified L2 deployment artifacts and live subgraph endpoint
+deployed + post-deployment verified + Etherscan verified
 ```
 
-Current focus:
+See:
 
-```text
-contracts + backend indexing + subgraph + reports
-```
-
-Out of current scope:
-
-```text
-custom MCP server
-new frontend feature work
-L2 deployment until the final phase
-```
+- `docs/deployment-sepolia.md`
 
 ## Contracts
 
@@ -80,6 +70,7 @@ Foundry test suite included; run `forge test -vv` from `contracts/`.
 - `docs/gas-report.md`
 - `docs/coverage.md`
 - `docs/implementation-plan.md`
+- `docs/deployment-sepolia.md`
 
 ## Frontend
 
@@ -100,4 +91,4 @@ Frontend stack:
 - wagmi + viem
 - TanStack Query
 
-The frontend is currently a shell/demo surface. Active work is concentrated on contracts, tests, reports, and subgraph coverage.
+The frontend has separate Fund, Read, Market, and Portfolio routes. It reads deployed Sepolia contracts through viem/wagmi and does not rely on seeded or mock book data.

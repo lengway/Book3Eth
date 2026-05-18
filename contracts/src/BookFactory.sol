@@ -2,14 +2,13 @@
 pragma solidity ^0.8.24;
 
 import {IERC20} from "openzeppelin-contracts/contracts/token/ERC20/IERC20.sol";
-import {Ownable} from "openzeppelin-contracts/contracts/access/Ownable.sol";
 
 import {BookCampaign} from "./BookCampaign.sol";
 import {BookIPToken} from "./BookIPToken.sol";
 import {ReadAccessNFT} from "./ReadAccessNFT.sol";
 import {RevenueVault} from "./RevenueVault.sol";
 
-contract BookFactory is Ownable {
+contract BookFactory {
     error BookFactory__InvalidInput();
 
     struct BookRecord {
@@ -30,7 +29,8 @@ contract BookFactory is Ownable {
         uint256 indexed bookId, address indexed author, address indexed campaign, address ipToken, string metadataURI
     );
 
-    constructor(IERC20 paymentToken_, address owner_) Ownable(owner_) {
+    constructor(IERC20 paymentToken_, address owner_) {
+        owner_;
         paymentToken = paymentToken_;
         accessNFT = new ReadAccessNFT(address(this));
         revenueVault = new RevenueVault(paymentToken_, address(this));

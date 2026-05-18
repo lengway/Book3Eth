@@ -21,27 +21,27 @@ Current snapshot:
 
 | Test | Gas |
 | --- | ---: |
-| `Book3CoreTest.testAccessPurchaseBeforeAllInvestorsClaimStillPreservesRevenueEntitlement` | 4,498,278 |
-| `Book3CoreTest.testContributionAfterDeadlineReverts` | 3,783,515 |
-| `Book3CoreTest.testCreateBookRegistersCampaignAndToken` | 3,761,653 |
-| `Book3CoreTest.testDeterministicDeploymentSameSaltUsesDistinctInitCode` | 7,477,612 |
-| `Book3CoreTest.testDuplicateAccessPurchaseReverts` | 4,251,994 |
-| `Book3CoreTest.testFundingFailureAllowsRefunds` | 3,833,319 |
-| `Book3CoreTest.testReadAccessNftIsNonTransferable` | 4,244,910 |
-| `Book3CoreTest.testReaderAccessRecordsRevenueAndUnlocksAuthorEscrow` | 4,620,141 |
-| `Book3CoreTest.testRevenueClaimStaysWithHolderAcrossTokenTransfer` | 4,651,680 |
-| `Book3CoreTest.testSuccessfulFundingLocksHalfAndLetsInvestorsClaimTokens` | 4,233,910 |
-| `Book3CoreTest.testTradingUnlocksAfterSevenDays` | 4,238,373 |
-| `Book3GovernanceUpgradeTest.testGovernorRunsProposeVoteQueueExecuteLifecycle` | 8,710,309 |
-| `Book3GovernanceUpgradeTest.testRevenueMathYulMatchesSolidityAndUsesLessOrEqualGas` | 86,727 |
-| `Book3GovernanceUpgradeTest.testUUPSRegistryUpgradePreservesStorageAndAddsV2Function` | 1,261,758 |
-| `Book3ModulesTest.testAmmAddsLiquiditySwapsAndRemovesLiquidity` | 5,632,929 |
-| `Book3ModulesTest.testAmmRemoveLiquidityRejectsZeroAmount` | 5,318,744 |
-| `Book3ModulesTest.testAmmRemoveLiquidityRespectsSlippageProtection` | 5,521,123 |
-| `Book3ModulesTest.testAmmRespectsSlippageProtection` | 5,562,186 |
-| `Book3ModulesTest.testOracleAdapterRejectsInvalidAndIncompleteRounds` | 644,800 |
-| `Book3ModulesTest.testOracleAdapterScalesPriceAndRejectsStaleData` | 666,989 |
-| `Book3ModulesTest.testProtocolVaultDepositsWithdrawsAndPauses` | 1,293,636 |
+| `Book3CoreTest.testAccessPurchaseBeforeAllInvestorsClaimStillPreservesRevenueEntitlement` | 4,414,137 |
+| `Book3CoreTest.testContributionAfterDeadlineReverts` | 3,697,356 |
+| `Book3CoreTest.testCreateBookRegistersCampaignAndToken` | 3,675,551 |
+| `Book3CoreTest.testDeterministicDeploymentSameSaltUsesDistinctInitCode` | 7,305,139 |
+| `Book3CoreTest.testDuplicateAccessPurchaseReverts` | 4,166,398 |
+| `Book3CoreTest.testFundingFailureAllowsRefunds` | 3,747,296 |
+| `Book3CoreTest.testReadAccessNftIsNonTransferable` | 4,159,225 |
+| `Book3CoreTest.testReaderAccessRecordsRevenueAndUnlocksAuthorEscrow` | 4,536,365 |
+| `Book3CoreTest.testRevenueClaimStaysWithHolderAcrossTokenTransfer` | 4,568,418 |
+| `Book3CoreTest.testSuccessfulFundingLocksHalfAndLetsInvestorsClaimTokens` | 4,149,304 |
+| `Book3CoreTest.testTradingUnlocksAfterSevenDays` | 4,153,879 |
+| `Book3GovernanceUpgradeTest.testGovernorRunsProposeVoteQueueExecuteLifecycle` | 8,516,428 |
+| `Book3GovernanceUpgradeTest.testRevenueMathYulMatchesSolidityAndUsesLessOrEqualGas` | 86,733 |
+| `Book3GovernanceUpgradeTest.testUUPSRegistryUpgradePreservesStorageAndAddsV2Function` | 1,231,610 |
+| `Book3ModulesTest.testAmmAddsLiquiditySwapsAndRemovesLiquidity` | 5,536,353 |
+| `Book3ModulesTest.testAmmRemoveLiquidityRejectsZeroAmount` | 5,219,911 |
+| `Book3ModulesTest.testAmmRemoveLiquidityRespectsSlippageProtection` | 5,423,086 |
+| `Book3ModulesTest.testAmmRespectsSlippageProtection` | 5,464,232 |
+| `Book3ModulesTest.testOracleAdapterRejectsInvalidAndIncompleteRounds` | 640,060 |
+| `Book3ModulesTest.testOracleAdapterScalesPriceAndRejectsStaleData` | 662,313 |
+| `Book3ModulesTest.testProtocolVaultDepositsWithdrawsAndPauses` | 1,257,573 |
 
 Included benchmark categories:
 

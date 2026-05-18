@@ -42,8 +42,18 @@ type RevenueClaim @entity(immutable: true) {
   timestamp: BigInt!
 }
 
+type MarketPool @entity(immutable: true) {
+  id: ID!
+  bookToken: Bytes!
+  paymentToken: Bytes!
+  pool: Bytes!
+  blockNumber: BigInt!
+  timestamp: BigInt!
+}
+
 type MarketSwap @entity(immutable: true) {
   id: ID!
+  pool: Bytes!
   trader: Bytes!
   tokenIn: Bytes!
   tokenOut: Bytes!

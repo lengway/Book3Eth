@@ -7,7 +7,7 @@ Bring Book3 from a contracts-first prototype to a submission-ready Ethereum/L2 d
 ## Must-Have Scope
 
 1. Smart contracts compile, test, and document core flows.
-2. Frontend demonstrates Fund, Read, Market, Portfolio, and Governance flows.
+2. Frontend demonstrates Fund, Read, Market, and Portfolio flows from deployed contracts.
 3. Frontend uses React, TypeScript, shadcn/ui, and ReactBits components.
 4. Deployment scripts produce verified address artifacts.
 5. Documentation contains real coverage, gas, and audit output, not placeholders.
@@ -78,9 +78,8 @@ Pages/sections:
   - claimable revenue,
   - claim action.
 - Governance:
-  - proposal lifecycle explanation,
-  - proposal list placeholder,
-  - vote action after deployed addresses exist.
+  - deployed Governor and Timelock addresses documented,
+  - proposal lifecycle covered in contracts and docs.
 
 shadcn/ui requirements:
 
@@ -97,15 +96,10 @@ ReactBits requirements:
 
 ## Phase 4 - Deployment
 
-- Deploy to one L2 testnet:
-  - Base Sepolia, Optimism Sepolia, or Arbitrum Sepolia.
-- Save `contracts/deployments/<chain-id>.json`.
-- Fill frontend `.env` values:
-  - `VITE_BOOK_FACTORY_ADDRESS`
-  - `VITE_REVENUE_VAULT_ADDRESS`
-  - `VITE_SUBGRAPH_URL`
-- Run `VerifyDeployment.s.sol`.
-- Verify contracts in explorer if supported.
+- Ethereum Sepolia deployment completed.
+- `contracts/deployments/11155111.json` saved.
+- `VerifyDeployment.s.sol` passed.
+- All deployed contracts are verified on Etherscan.
 
 ## Phase 5 - Subgraph
 
@@ -126,6 +120,7 @@ Minimum indexed flows:
 - contribution,
 - access purchase,
 - revenue claim,
+- pool creation,
 - market swap.
 
 ## Current Status
@@ -142,6 +137,9 @@ Minimum indexed flows:
 - `forge fmt --check`, `forge build`, `forge test -vv`, `forge coverage --ir-minimum --no-match-coverage "(script|test)"`, and `forge snapshot` have been run.
 - Current test result: 22 passed, 0 failed.
 - Current coverage: 77.70% lines, 77.17% statements, 28.38% branches, 90.28% functions.
+- Contracts have been deployed to Ethereum Sepolia.
+- Post-deployment verification script passed.
+- 11 deployed contracts were verified on Etherscan.
 - A frontend shell exists in `frontend/`.
 - shadcn/ui is initialized.
 - ReactBits `SplitText` is installed through the shadcn registry.
@@ -155,6 +153,6 @@ Minimum indexed flows:
 - WSL is not installed and `wsl --install` did not complete from this environment.
 - Foundry is installed locally at `.tools/foundry`, but not added to the global Windows PATH.
 - npm is not available in the current Windows PATH, so subgraph codegen/build were not re-run locally.
-- No L2 deployment JSON exists yet.
+- Deployment JSON exists at `contracts/deployments/11155111.json`.
 - Coverage and gas reports now contain real Foundry output.
 - Slither still needs to be installed and run.
