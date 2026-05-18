@@ -1,0 +1,7 @@
+contracts/cache/
+contracts/out/
+frontend/node_modules/
+subgraph/build/
+.env
+.env.*
+!.env.example

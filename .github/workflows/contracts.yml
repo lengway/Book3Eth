@@ -1,0 +1,36 @@
+name: contracts
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  foundry:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: contracts
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+
+      - name: Forge fmt
+        run: forge fmt --check
+
+      - name: Forge build
+        run: forge build
+
+      - name: Forge tests
+        run: forge test -vv
+
+      - name: Forge coverage
+        run: forge coverage --ir-minimum --no-match-coverage "(script|test)"

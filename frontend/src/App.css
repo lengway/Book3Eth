@@ -1,0 +1,8 @@
+.split-char,
+.split-word {
+  display: inline-block;
+}
+
+html {
+  scroll-behavior: smooth;
+}

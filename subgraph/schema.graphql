@@ -1,0 +1,49 @@
+type Book @entity(immutable: false) {
+  id: ID!
+  bookId: BigInt!
+  author: Bytes!
+  campaign: Bytes!
+  ipToken: Bytes!
+  metadataURI: String!
+  createdAtBlock: BigInt!
+  createdAtTimestamp: BigInt!
+}
+
+type CampaignContribution @entity(immutable: true) {
+  id: ID!
+  bookId: BigInt!
+  investor: Bytes!
+  amount: BigInt!
+  tokenAllocation: BigInt!
+  blockNumber: BigInt!
+  timestamp: BigInt!
+}
+
+type AccessPurchase @entity(immutable: true) {
+  id: ID!
+  bookId: BigInt!
+  reader: Bytes!
+  amount: BigInt!
+  blockNumber: BigInt!
+  timestamp: BigInt!
+}
+
+type RevenueClaim @entity(immutable: true) {
+  id: ID!
+  bookId: BigInt!
+  holder: Bytes!
+  amount: BigInt!
+  blockNumber: BigInt!
+  timestamp: BigInt!
+}
+
+type MarketSwap @entity(immutable: true) {
+  id: ID!
+  trader: Bytes!
+  tokenIn: Bytes!
+  tokenOut: Bytes!
+  amountIn: BigInt!
+  amountOut: BigInt!
+  blockNumber: BigInt!
+  timestamp: BigInt!
+}
