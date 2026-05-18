@@ -152,6 +152,28 @@ contract Book3ModulesTest is Test {
         campaign;
     }
 
+    function testAmmRemoveLiquidityRejectsZeroAmount() public {
+        (,, BookIPToken token) = _createFundPublishAndUnlockTrading();
+        BookMarketAMM amm = new BookMarketAMM(token, payment, "ARCHIVE LP", "aLP");
+
+        vm.prank(investorA);
+        vm.expectRevert(BookMarketAMM.BookMarketAMM__InvalidAmount.selector);
+        amm.removeLiquidity(0, 1, 1);
+    }
+
+    function testAmmRemoveLiquidityRespectsSlippageProtection() public {
+        (,, BookIPToken token) = _createFundPublishAndUnlockTrading();
+        BookMarketAMM amm = new BookMarketAMM(token, payment, "ARCHIVE LP", "aLP");
+
+        vm.startPrank(investorA);
+        token.approve(address(amm), 500 ether);
+        payment.approve(address(amm), 5_000 ether);
+        uint256 liquidity = amm.addLiquidity(500 ether, 5_000 ether, 1);
+        vm.expectRevert(BookMarketAMM.BookMarketAMM__SlippageExceeded.selector);
+        amm.removeLiquidity(liquidity / 2, 500 ether, 5_000 ether);
+        vm.stopPrank();
+    }
+
     function _createFundPublishAndUnlockTrading()
         internal
         returns (uint256 bookId, BookCampaign campaign, BookIPToken token)

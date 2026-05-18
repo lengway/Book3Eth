@@ -17,10 +17,75 @@ dataSources:
       language: wasm/assemblyscript
       entities:
         - Book
+        - CampaignLookup
       abis:
         - name: BookFactory
           file: ../contracts/out/BookFactory.sol/BookFactory.json
+        - name: BookCampaign
+          file: ../contracts/out/BookCampaign.sol/BookCampaign.json
       eventHandlers:
         - event: BookCreated(indexed uint256,indexed address,indexed address,address,string)
           handler: handleBookCreated
       file: ./src/book-factory.ts
+  - kind: ethereum
+    name: RevenueVault
+    network: base-sepolia
+    source:
+      address: "0x0000000000000000000000000000000000000000"
+      abi: RevenueVault
+      startBlock: 0
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - RevenueClaim
+      abis:
+        - name: RevenueVault
+          file: ../contracts/out/RevenueVault.sol/RevenueVault.json
+      eventHandlers:
+        - event: RevenueClaimed(indexed uint256,indexed address,uint256)
+          handler: handleRevenueClaimed
+      file: ./src/revenue-vault.ts
+  - kind: ethereum
+    name: BookMarketAMM
+    network: base-sepolia
+    source:
+      address: "0x0000000000000000000000000000000000000000"
+      abi: BookMarketAMM
+      startBlock: 0
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - MarketSwap
+      abis:
+        - name: BookMarketAMM
+          file: ../contracts/out/BookMarketAMM.sol/BookMarketAMM.json
+      eventHandlers:
+        - event: Swapped(indexed address,indexed address,uint256,indexed address,uint256)
+          handler: handleSwapped
+      file: ./src/book-market-amm.ts
+templates:
+  - kind: ethereum/contract
+    name: BookCampaign
+    network: base-sepolia
+    source:
+      abi: BookCampaign
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - CampaignContribution
+        - AccessPurchase
+      abis:
+        - name: BookCampaign
+          file: ../contracts/out/BookCampaign.sol/BookCampaign.json
+      eventHandlers:
+        - event: Contributed(indexed address,uint256,uint256)
+          handler: handleContributed
+        - event: AccessPurchased(indexed address,uint256)
+          handler: handleAccessPurchased
+      file: ./src/book-campaign.ts

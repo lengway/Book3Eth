@@ -20,10 +20,16 @@ npm run build
 Current handler coverage:
 
 - `BookFactory.BookCreated -> Book`
-
-Next handlers:
-
+- `BookFactory.BookCreated -> CampaignLookup`
+- `BookFactory.BookCreated -> BookCampaign template`
 - `BookCampaign.Contributed -> CampaignContribution`
 - `BookCampaign.AccessPurchased -> AccessPurchase`
 - `RevenueVault.RevenueClaimed -> RevenueClaim`
 - `BookMarketAMM.Swapped -> MarketSwap`
+
+Before final deployment:
+
+- Replace the placeholder `RevenueVault` address.
+- Replace the placeholder `BookMarketAMM` address or split market pools into templates when a market factory is added.
+- Replace the placeholder factory address.
+- Set the deployed network and `startBlock`.

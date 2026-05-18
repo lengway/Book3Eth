@@ -32,6 +32,20 @@ Planned:
 deployment/  Verified L2 deployment artifacts and live subgraph endpoint
 ```
 
+Current focus:
+
+```text
+contracts + backend indexing + subgraph + reports
+```
+
+Out of current scope:
+
+```text
+custom MCP server
+new frontend feature work
+L2 deployment until the final phase
+```
+
 ## Contracts
 
 ```shell
@@ -85,3 +99,5 @@ Frontend stack:
 - ReactBits
 - wagmi + viem
 - TanStack Query
+
+The frontend is currently a shell/demo surface. Active work is concentrated on contracts, tests, reports, and subgraph coverage.

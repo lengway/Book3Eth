@@ -1,5 +1,6 @@
 contracts/cache/
 contracts/out/
+.tools/
 frontend/node_modules/
 subgraph/build/
 .env

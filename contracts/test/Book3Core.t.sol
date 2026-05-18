@@ -215,6 +215,90 @@ contract Book3CoreTest is Test {
         assertEq(revenueVault.claimable(bookId, investorB), 700 ether);
     }
 
+    function testAccessPurchaseBeforeAllInvestorsClaimStillPreservesRevenueEntitlement() public {
+        (uint256 bookId, BookCampaign campaign,) = _createAndFundBook();
+
+        vm.prank(investorA);
+        campaign.claimIPTokens();
+
+        vm.prank(author);
+        campaign.publish("ipfs://full-book");
+
+        vm.prank(readerA);
+        payment.approve(address(campaign), ACCESS_PRICE);
+        vm.prank(readerA);
+        campaign.buyAccess();
+
+        assertEq(revenueVault.claimable(bookId, investorA), 300 ether);
+        assertEq(revenueVault.claimable(bookId, investorB), 0);
+
+        vm.prank(investorB);
+        campaign.claimIPTokens();
+
+        assertEq(revenueVault.claimable(bookId, investorB), 200 ether);
+    }
+
+    function testDuplicateAccessPurchaseReverts() public {
+        (uint256 bookId, BookCampaign campaign,) = _createAndFundBook();
+
+        vm.prank(author);
+        campaign.publish("ipfs://full-book");
+
+        vm.prank(readerA);
+        payment.approve(address(campaign), ACCESS_PRICE * 2);
+        vm.prank(readerA);
+        campaign.buyAccess();
+
+        assertTrue(accessNFT.hasAccess(bookId, readerA));
+
+        vm.prank(readerA);
+        vm.expectRevert(ReadAccessNFT.ReadAccessNFT__AlreadyHasAccess.selector);
+        campaign.buyAccess();
+    }
+
+    function testContributionAfterDeadlineReverts() public {
+        (, address campaignAddress,) = _createBook();
+        BookCampaign campaign = BookCampaign(campaignAddress);
+
+        vm.warp(block.timestamp + FUNDING_DURATION + 1);
+
+        vm.prank(investorA);
+        payment.approve(address(campaign), 1 ether);
+        vm.prank(investorA);
+        vm.expectRevert(BookCampaign.BookCampaign__DeadlinePassed.selector);
+        campaign.contribute(1 ether);
+    }
+
+    function testDeterministicDeploymentSameSaltUsesDistinctInitCode() public {
+        bytes32 salt = keccak256("book3-salt");
+
+        vm.prank(author);
+        (, address firstCampaign,) = factory.createBookDeterministic(
+            "The Last Archive IP",
+            "ARCHIVE",
+            "ipfs://book-preview",
+            FUNDING_GOAL,
+            TOKEN_SUPPLY,
+            FUNDING_DURATION,
+            ACCESS_PRICE,
+            salt
+        );
+
+        vm.prank(author);
+        (, address secondCampaign,) = factory.createBookDeterministic(
+            "The Last Archive IP 2",
+            "ARCHIVE2",
+            "ipfs://book-preview-2",
+            FUNDING_GOAL,
+            TOKEN_SUPPLY,
+            FUNDING_DURATION,
+            ACCESS_PRICE,
+            salt
+        );
+
+        assertTrue(firstCampaign != secondCampaign);
+    }
+
     function _createAndFundBook() internal returns (uint256 bookId, BookCampaign campaign, BookIPToken token) {
         address campaignAddress;
         address tokenAddress;

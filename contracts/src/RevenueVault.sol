@@ -76,6 +76,13 @@ contract RevenueVault is Ownable, ReentrancyGuard {
         _syncHolder(bookId, holder);
     }
 
+    function updateHolderDebt(uint256 bookId, address holder) external {
+        if (msg.sender != bookToken[bookId]) {
+            revert RevenueVault__OnlyBookToken();
+        }
+        _updateHolderDebt(bookId, holder);
+    }
+
     function claimable(uint256 bookId, address holder) public view returns (uint256) {
         address token = bookToken[bookId];
         if (token == address(0)) {
@@ -117,5 +124,15 @@ contract RevenueVault is Ownable, ReentrancyGuard {
             pendingRevenue[bookId][holder] += accumulated - debt;
         }
         rewardDebt[bookId][holder] = accumulated;
+    }
+
+    function _updateHolderDebt(uint256 bookId, address holder) internal {
+        if (holder == address(0)) {
+            return;
+        }
+
+        address token = bookToken[bookId];
+        rewardDebt[bookId][holder] =
+            (IERC20(token).balanceOf(holder) * accRevenuePerShare[bookId]) / ACC_REVENUE_PRECISION;
     }
 }

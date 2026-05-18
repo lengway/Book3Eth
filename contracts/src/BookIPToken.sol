@@ -9,6 +9,7 @@ import {Nonces} from "openzeppelin-contracts/contracts/utils/Nonces.sol";
 
 interface IRevenueVaultSync {
     function syncHolder(uint256 bookId, address holder) external;
+    function updateHolderDebt(uint256 bookId, address holder) external;
 }
 
 contract BookIPToken is ERC20, ERC20Permit, ERC20Votes, Ownable {
@@ -86,8 +87,12 @@ contract BookIPToken is ERC20, ERC20Permit, ERC20Votes, Ownable {
         }
         super._update(from, to, value);
         if (revenueVault != address(0) && value != 0) {
-            IRevenueVaultSync(revenueVault).syncHolder(revenueBookId, from);
-            IRevenueVaultSync(revenueVault).syncHolder(revenueBookId, to);
+            IRevenueVaultSync(revenueVault).updateHolderDebt(revenueBookId, from);
+            if (from == address(0)) {
+                IRevenueVaultSync(revenueVault).syncHolder(revenueBookId, to);
+            } else {
+                IRevenueVaultSync(revenueVault).updateHolderDebt(revenueBookId, to);
+            }
         }
     }
 

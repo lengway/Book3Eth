@@ -9,6 +9,11 @@ type Book @entity(immutable: false) {
   createdAtTimestamp: BigInt!
 }
 
+type CampaignLookup @entity(immutable: true) {
+  id: ID!
+  bookId: BigInt!
+}
+
 type CampaignContribution @entity(immutable: true) {
   id: ID!
   bookId: BigInt!

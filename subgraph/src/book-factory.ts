@@ -1,5 +1,6 @@
 import { BookCreated } from '../generated/BookFactory/BookFactory'
-import { Book } from '../generated/schema'
+import { BookCampaign as BookCampaignTemplate } from '../generated/templates'
+import { Book, CampaignLookup } from '../generated/schema'
 
 export function handleBookCreated(event: BookCreated): void {
   const entity = new Book(event.params.bookId.toString())
@@ -13,4 +14,10 @@ export function handleBookCreated(event: BookCreated): void {
   entity.createdAtTimestamp = event.block.timestamp
 
   entity.save()
+
+  const lookup = new CampaignLookup(event.params.campaign.toHexString())
+  lookup.bookId = event.params.bookId
+  lookup.save()
+
+  BookCampaignTemplate.create(event.params.campaign)
 }

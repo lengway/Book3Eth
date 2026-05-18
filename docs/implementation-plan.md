@@ -20,7 +20,7 @@ Bring Book3 from a contracts-first prototype to a submission-ready Ethereum/L2 d
   - access purchase before all investors claim IP tokens,
   - duplicate access purchase,
   - contribution after deadline,
-  - deterministic deployment salt collision,
+  - deterministic deployment repeated-salt behavior,
   - AMM remove-liquidity edge cases.
 - Run:
   - `forge fmt --check`
@@ -131,13 +131,30 @@ Minimum indexed flows:
 ## Current Status
 
 - Contract revenue accounting has been revised to use accumulated revenue per share.
+- Revenue debt sync across IP token transfers has been fixed so recipients cannot inherit sender past revenue.
+- Contract tests now include additional edge coverage for:
+  - access purchase before all investors claim IP tokens,
+  - duplicate access purchase,
+  - contribution after deadline,
+  - deterministic deployment with repeated salt and distinct init code,
+  - AMM remove-liquidity zero amount and slippage protection.
+- Foundry was installed locally under `.tools/foundry` for this workspace because WSL is not available on the machine.
+- `forge fmt --check`, `forge build`, `forge test -vv`, `forge coverage --ir-minimum --no-match-coverage "(script|test)"`, and `forge snapshot` have been run.
+- Current test result: 22 passed, 0 failed.
+- Current coverage: 77.70% lines, 77.17% statements, 28.38% branches, 90.28% functions.
 - A frontend shell exists in `frontend/`.
 - shadcn/ui is initialized.
 - ReactBits `SplitText` is installed through the shadcn registry.
-- Frontend lint and production build pass.
+- Frontend lint and production build were previously recorded as passing, but frontend work is no longer the active focus.
+- Subgraph handlers exist for book creation, campaign contributions, access purchases, revenue claims, and AMM swaps.
+- MCP server is out of scope for the current project direction.
+- Frontend feature work is currently deprioritized; the active focus is contracts, backend indexing, subgraph, and reports.
 
 ## Known Blockers
 
-- Foundry is not available in the current Windows PATH, so contract build/tests were not re-run locally.
+- WSL is not installed and `wsl --install` did not complete from this environment.
+- Foundry is installed locally at `.tools/foundry`, but not added to the global Windows PATH.
+- npm is not available in the current Windows PATH, so subgraph codegen/build were not re-run locally.
 - No L2 deployment JSON exists yet.
-- Coverage, gas, and Slither reports still need real command output.
+- Coverage and gas reports now contain real Foundry output.
+- Slither still needs to be installed and run.
